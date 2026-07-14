@@ -85,13 +85,13 @@ public:
 private:
     std::ofstream        log_file_;
     std::mutex           log_mutex_;
-    std::string          log_path_  = "../log/system.log";
+    std::string          log_path_  = "log/system.log";
     std::vector<DataLog> recent_logs_;
     const size_t         max_logs_  = 1000;
 
     // 日志目录常量
-    static constexpr const char* LOG_DIR_BEARING = "../log/BearingVibration";
-    static constexpr const char* LOG_DIR_FIRE     = "../log/FireDetection";
+    static constexpr const char* LOG_DIR_BEARING = "log/BearingVibration";
+    static constexpr const char* LOG_DIR_FIRE     = "log/FireDetection";
     static constexpr const char* IMG_SUBDIR       = "images";
     static constexpr int         KEEP_DAYS        = 7;
 

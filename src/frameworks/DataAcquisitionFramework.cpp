@@ -21,7 +21,11 @@
 #include <sys/ioctl.h>
 #include <linux/spi/spidev.h>
 #include <cstring>
+#ifdef MULTIPROJECT_ENABLE_RPI_IO
 #include <wiringPi.h>
+#else
+#include "common/platform/HardwareCompat.hpp"
+#endif
 #include <fstream>
 #include <sstream>
 #include <algorithm>
@@ -88,11 +92,18 @@ ErrorCode DataAcquisitionFramework::initialize_fire_detection() {
 
 ErrorCode DataAcquisitionFramework::initialize_bearing_vibration() {
 #ifdef BEARING_VIBRATION_PROJECT
+#ifdef MULTIPROJECT_ENABLE_AD4134
     vibration_acquisition_ = std::make_unique<BearingVibrationAcquisition>();
     auto status = vibration_acquisition_->initialize(SPI_CHANNEL, SPI_SPEED);
     if (status != ErrorCode::SUCCESS) return status;
     initialized_ = true;
     return ErrorCode::SUCCESS;
+#else
+    error_message_ = "AD4134 hardware backend is disabled; start with --simulate <csv>";
+    std::cerr << error_message_ << std::endl;
+    last_error_ = ErrorCode::NOT_IMPLEMENTED;
+    return last_error_;
+#endif
 #else
     return ErrorCode::NOT_IMPLEMENTED;
 #endif

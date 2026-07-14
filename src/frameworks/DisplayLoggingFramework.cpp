@@ -33,7 +33,7 @@ namespace MultiProject {
 // ============================================================================
 
 DisplayLoggingFramework::DisplayLoggingFramework() {
-    ensure_dir("../log");
+    ensure_dir("log");
     ensure_dir(LOG_DIR_BEARING);
     ensure_dir(LOG_DIR_FIRE);
     ensure_dir(std::string(LOG_DIR_FIRE) + "/" + IMG_SUBDIR);

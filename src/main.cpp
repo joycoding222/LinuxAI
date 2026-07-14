@@ -15,14 +15,18 @@
 #include "../include/common/ProjectDefines.hpp"
 #include "../include/projects/FireDetectionProject.hpp"
 #include "../include/projects/BearingVibrationProject.hpp"
+#ifdef MULTIPROJECT_ENABLE_OLED
 #include "../include/common/oled/oled.h"
+#endif
 #include <iostream>
 #include <csignal>
 #include <cstdlib>
 #include <getopt.h>
 #include <filesystem>
 #include <thread>
+#ifdef MULTIPROJECT_ENABLE_RPI_IO
 #include <wiringPi.h>
+#endif
 
 namespace fs = std::filesystem;
 std::atomic<bool> g_running(true);
@@ -114,7 +118,8 @@ int main(int argc, char* argv[]) {
     // 便于用 GDB 定位崩溃位置。
     // signal(SIGSEGV, signal_handler);  // ← 已移除，不再掩盖崩溃
 
-    // ── 初始化 wiringPi（BCM 编号模式）和 OLED ────────────────
+    // ── 初始化树莓派 wiringPi（BCM 编号模式）和 OLED ─────────
+#if defined(MULTIPROJECT_ENABLE_RPI_IO) && defined(MULTIPROJECT_ENABLE_OLED)
     // 注意：pigpio 由 ExtendedFeaturesFramework 构造时自动初始化；
     //       wiringPiSetupGpio 仅用于 OLED 的 u8g2 I2C 驱动。
     if (wiringPiSetupGpio() == -1) {
@@ -125,6 +130,9 @@ int main(int argc, char* argv[]) {
         }
         // 不再手动 drawOLED，由菜单系统接管
     }
+#else
+    std::cout << "平台硬件扩展已关闭：跳过 wiringPi/OLED 初始化" << std::endl;
+#endif
 
     try {
         // ── 创建项目对象 ──────────────────────────────────────

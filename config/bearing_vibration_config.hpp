@@ -189,7 +189,7 @@ struct BearingAssessmentConfig {
 struct AIModelConfig {
     // 【修复1】模型文件路径 — 与实际部署的 .onnx 文件名一致
     // 原来: "../models/bearing_vibration/vibration_model.onnx"  ← 文件不存在！
-    std::string model_path = "../models/bearing_vibration/bearing_vibration_model.onnx";
+    std::string model_path = "models/bearing_vibration/bearing_vibration_model.onnx";
     
     // 模型类型
     std::string model_type = "classification"; // classification/regression/anomaly

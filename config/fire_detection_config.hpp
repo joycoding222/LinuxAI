@@ -52,7 +52,7 @@ struct CameraConfig {
 
 struct ModelConfig {
     // ONNX模型路径
-    std::string model_path = "../models/fire_detection/fire_detection_model.onnx";
+    std::string model_path = "models/fire_detection/fire_detection_model.onnx";
     
     // 模型参数
     struct ModelParams {

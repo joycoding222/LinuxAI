@@ -195,7 +195,7 @@ private:
 
     // 设置菜单（EDIT 模式）
     SettingsItem settings_item_{SettingsItem::CONF_THRESHOLD};
-    float        conf_threshold_{0.50f};      // 置信度阈值（0.10~0.95）
+    float        conf_threshold_{0.70f};      // 与轴承部署配置保持一致
     int          alarm_delay_{0};             // 报警延迟（0~60s）
     static constexpr float CONF_STEP  = 0.05f;
     static constexpr float CONF_MIN   = 0.10f;

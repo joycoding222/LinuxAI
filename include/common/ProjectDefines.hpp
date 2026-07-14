@@ -86,7 +86,7 @@ enum class TaskType {
 
 // 数据记录
 #define ENABLE_DATA_LOGGING
-#define LOG_FILE_PATH "/var/log/multi_project_system.log"
+#define LOG_FILE_PATH "log/multi_project_system.log"
 #define MAX_LOG_FILES 10
 #define MAX_LOG_SIZE_MB 100
 
@@ -103,7 +103,7 @@ enum class TaskType {
 #ifdef FIRE_DETECTION_PROJECT
     #define CURRENT_PROJECT ProjectType::FIRE_DETECTION
     #define PROJECT_NAME "Fire Detection System"
-    #define MODEL_PATH "../models/fire_detection/fire_detection_model.onnx"
+    #define MODEL_PATH "models/fire_detection/fire_detection_model.onnx"
     #define NUM_CAMERAS 3
     #define CAMERA_RESOLUTION_WIDTH 640
     #define CAMERA_RESOLUTION_HEIGHT 480
@@ -115,7 +115,7 @@ enum class TaskType {
 #elif defined(BEARING_VIBRATION_PROJECT)
     #define CURRENT_PROJECT ProjectType::BEARING_VIBRATION
     #define PROJECT_NAME "Bearing Vibration Detection System"
-    #define MODEL_PATH "../models/bearing_vibration/bearing_vibration_model.onnx"
+    #define MODEL_PATH "models/bearing_vibration/bearing_vibration_model.onnx"
     #define SPI_CHANNEL 0
     #define SPI_SPEED 2000000
     #define ADC_CHANNELS 3  // X, Y, Z轴

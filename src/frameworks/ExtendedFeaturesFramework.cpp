@@ -30,8 +30,15 @@
 #include <termios.h>
 #include <sys/ioctl.h>
 
+#ifdef MULTIPROJECT_ENABLE_RPI_IO
 extern "C" {
 #include <pigpio.h>
+}
+#else
+#include "common/platform/HardwareCompat.hpp"
+#endif
+
+extern "C" {
 #include "oled.h"
 }
 
@@ -119,6 +126,7 @@ static bool pwm_output(float ma) {
 // ============================================================================
 
 ExtendedFeaturesFramework::ExtendedFeaturesFramework() {
+#ifdef MULTIPROJECT_ENABLE_RPI_IO
     if (gpioInitialise() < 0) {
         std::cerr << "[EXT] pigpio 初始化失败" << std::endl;
         pigpio_initialized_ = false;
@@ -129,6 +137,9 @@ ExtendedFeaturesFramework::ExtendedFeaturesFramework() {
     if (initialize_rs485()  == ErrorCode::SUCCESS) std::cout << "[RS485] 就绪" << std::endl;
     if (initialize_relay()  == ErrorCode::SUCCESS) std::cout << "[RELAY] 就绪" << std::endl;
     if (initialize_hc595()  == ErrorCode::SUCCESS) std::cout << "[HC595] 就绪" << std::endl;
+#else
+    std::cout << "[EXT] 通用 Linux 模式：GPIO/PWM/RS485/OLED 扩展已关闭" << std::endl;
+#endif
 }
 
 ExtendedFeaturesFramework::~ExtendedFeaturesFramework() {
@@ -371,7 +382,7 @@ void ExtendedFeaturesFramework::on_pwr_off() {
         std::time_t now = std::time(nullptr);
         char buf[32];
         std::strftime(buf, sizeof(buf), "%Y-%m-%d %H:%M:%S", std::localtime(&now));
-        FILE* f = fopen("../log/system.log", "a");
+        FILE* f = fopen("log/system.log", "a");
         if (f) { fprintf(f, "%s Power-off protection triggered!\n", buf); fclose(f); }
     }
     if (shutdown_callback_) shutdown_callback_();
