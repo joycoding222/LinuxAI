@@ -113,16 +113,26 @@ message(STATUS "OpenCV version: ${OpenCV_VERSION}")
 message(STATUS "OpenCV include: ${OpenCV_INCLUDE_DIRS}")
 
 # ONNX Runtime 的预编译包不一定提供 CMake config，因此提供头文件/库回退查找。
-find_package(onnxruntime CONFIG QUIET)
+# 可使用 -DONNXRUNTIME_ROOT=/path/to/onnxruntime 或同名环境变量指定安装目录。
+set(ONNXRUNTIME_ROOT "$ENV{ONNXRUNTIME_ROOT}" CACHE PATH
+    "Root directory of the ONNX Runtime installation")
+
+find_package(onnxruntime CONFIG QUIET
+    HINTS
+        "${ONNXRUNTIME_ROOT}/lib/cmake/onnxruntime"
+        "${ONNXRUNTIME_ROOT}/lib/cmake"
+)
 if(NOT TARGET onnxruntime::onnxruntime)
     find_path(ONNXRUNTIME_INCLUDE_DIR onnxruntime_cxx_api.h
         HINTS
+            "${ONNXRUNTIME_ROOT}/include"
             "$ENV{ONNXRUNTIME_ROOT}/include"
             /usr/local/include/onnxruntime
             /usr/include/onnxruntime
     )
     find_library(ONNXRUNTIME_LIBRARY onnxruntime
         HINTS
+            "${ONNXRUNTIME_ROOT}/lib"
             "$ENV{ONNXRUNTIME_ROOT}/lib"
             /usr/local/lib
             /usr/lib
@@ -132,7 +142,7 @@ if(NOT TARGET onnxruntime::onnxruntime)
     if(NOT ONNXRUNTIME_INCLUDE_DIR OR NOT ONNXRUNTIME_LIBRARY)
         message(FATAL_ERROR
             "ONNX Runtime C++ development files were not found. "
-            "Set onnxruntime_DIR or ONNXRUNTIME_ROOT to an ARM64 installation.")
+            "Set onnxruntime_DIR or -DONNXRUNTIME_ROOT=<ARM64 installation>.")
     endif()
 
     add_library(onnxruntime::onnxruntime SHARED IMPORTED)
@@ -294,6 +304,7 @@ set_target_properties(multi_project_system PROPERTIES
 message(STATUS "========== MultiProject build profile ==========")
 message(STATUS "Target platform : ${TARGET_PLATFORM}")
 message(STATUS "Inference       : ${INFERENCE_BACKEND}")
+message(STATUS "ONNX Runtime    : ${ONNXRUNTIME_ROOT}")
 message(STATUS "Raspberry Pi IO : ${ENABLE_RPI_IO}")
 message(STATUS "OLED             : ${ENABLE_OLED}")
 message(STATUS "AD4134 backend   : ${ENABLE_AD4134}")
