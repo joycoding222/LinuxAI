@@ -117,11 +117,13 @@ message(STATUS "OpenCV include: ${OpenCV_INCLUDE_DIRS}")
 set(ONNXRUNTIME_ROOT "$ENV{ONNXRUNTIME_ROOT}" CACHE PATH
     "Root directory of the ONNX Runtime installation")
 
-find_package(onnxruntime CONFIG QUIET
-    HINTS
-        "${ONNXRUNTIME_ROOT}/lib/cmake/onnxruntime"
-        "${ONNXRUNTIME_ROOT}/lib/cmake"
-)
+# The prebuilt ARM64 1.27.1 package may ship a CMake config which references
+# lib64 even though its libraries are installed in lib. When an explicit root
+# is supplied, use the real include/lib layout directly and bypass that config.
+if(NOT ONNXRUNTIME_ROOT)
+    find_package(onnxruntime CONFIG QUIET)
+endif()
+
 if(NOT TARGET onnxruntime::onnxruntime)
     find_path(ONNXRUNTIME_INCLUDE_DIR onnxruntime_cxx_api.h
         HINTS

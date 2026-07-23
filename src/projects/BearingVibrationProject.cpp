@@ -25,6 +25,7 @@ namespace MultiProject {
 // ── 轴承分类名称（与 class_id 对应）────────────────────────────
 static const char* bearing_class_name(int id) 
 {
+    switch (id) {
     case 0: return "正常";       // Normal
     case 1: return "滚动体故障"; // Ball Fault
     case 2: return "保持架故障";   // Cage Fault

@@ -289,7 +289,7 @@ void ExtendedFeaturesFramework::led_update(int class_id) {
     switch (class_id) {
         case 0: hc595_shadow_[CH_WORK]    = true; break;
         case 1: hc595_shadow_[CH_DEV_ERR] = true; hc595_shadow_[CH_B_BALL]  = true; hc595_shadow_[CH_BEE] = true; break;
-        case 2: hc595_shadow_[CH_DEV_ERR] = true; hc595_shadow_[CH_B_INNER] = true; hc595_shadow_[CH_BEE] = true; break;
+        case 2: hc595_shadow_[CH_DEV_ERR] = true; hc595_shadow_[CH_B_CAGE]  = true; hc595_shadow_[CH_BEE] = true; break;
         case 3: hc595_shadow_[CH_DEV_ERR] = true; hc595_shadow_[CH_B_OUTER] = true; hc595_shadow_[CH_BEE] = true; break;
         default: break;
     }
